@@ -31,16 +31,95 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Marco De Vecchi",
-    "jobTitle": "Senior Tech Architect",
-    "email": "mailto:marco.devecchi84@gmail.com",
-    "url": "https://www.marcodevecchi.org/",
-    "sameAs": ["https://www.linkedin.com/in/marcodevecchi/"],
-    "address": { "@type": "PostalAddress", "addressLocality": "Treviso", "addressCountry": "IT" },
-    "worksFor": { "@type": "Organization", "name": "Deloitte Digital" },
-    "alumniOf": { "@type": "CollegeOrUniversity", "name": "Università degli Studi di Padova" },
-    "knowsAbout": ["Systems integration", "AI agents", "Model Context Protocol", "API orchestration", "Composable architecture", "Salesforce Commerce Cloud", "CI/CD", "Technical leadership"]
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://www.marcodevecchi.org/#website",
+        "url": "https://www.marcodevecchi.org/",
+        "name": "Marco De Vecchi",
+        "inLanguage": "en",
+        "publisher": {
+          "@id": "https://www.marcodevecchi.org/#person"
+        }
+      },
+      {
+        "@type": "ProfilePage",
+        "@id": "https://www.marcodevecchi.org/#page",
+        "url": "https://www.marcodevecchi.org/",
+        "name": "Marco De Vecchi — Senior Tech Architect",
+        "inLanguage": "en",
+        "isPartOf": {
+          "@id": "https://www.marcodevecchi.org/#website"
+        },
+        "mainEntity": {
+          "@id": "https://www.marcodevecchi.org/#person"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.marcodevecchi.org/#person",
+        "name": "Marco De Vecchi",
+        "givenName": "Marco",
+        "familyName": "De Vecchi",
+        "jobTitle": "Senior Tech Architect",
+        "description": "Senior Tech Architect at Deloitte Digital. Designs platform architecture and integrations for international brands and brings AI agents into software delivery. 18 years in software.",
+        "email": "mailto:marco.devecchi84@gmail.com",
+        "url": "https://www.marcodevecchi.org/",
+        "sameAs": [
+          "https://www.linkedin.com/in/marcodevecchi/",
+          "https://github.com/m-devecchi"
+        ],
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Treviso",
+          "addressCountry": "IT"
+        },
+        "worksFor": {
+          "@type": "Organization",
+          "name": "Deloitte Digital"
+        },
+        "alumniOf": {
+          "@type": "CollegeOrUniversity",
+          "name": "Università degli Studi di Padova"
+        },
+        "hasCredential": [
+          {
+            "@type": "EducationalOccupationalCredential",
+            "name": "Salesforce B2C Commerce Architect",
+            "credentialCategory": "certification",
+            "recognizedBy": {
+              "@type": "Organization",
+              "name": "Salesforce"
+            }
+          },
+          {
+            "@type": "EducationalOccupationalCredential",
+            "name": "Salesforce B2C Commerce Developer",
+            "credentialCategory": "certification",
+            "recognizedBy": {
+              "@type": "Organization",
+              "name": "Salesforce"
+            }
+          }
+        ],
+        "knowsLanguage": [
+          "it",
+          "en"
+        ],
+        "knowsAbout": [
+          "Systems integration",
+          "AI agents",
+          "Model Context Protocol",
+          "AI-assisted development",
+          "API orchestration",
+          "Composable architecture",
+          "Headless commerce",
+          "Salesforce Commerce Cloud",
+          "CI/CD",
+          "Technical leadership"
+        ]
+      }
+    ]
   }
   </script>
 </head>
