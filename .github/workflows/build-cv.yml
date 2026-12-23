@@ -1,10 +1,10 @@
-name: Build CV PDF
+name: Build CV PDF and Markdown
 
-# Regenerates Marco_De_Vecchi_CV.pdf from the site whenever its content or styles change
+# Regenerates Marco_De_Vecchi_CV.pdf and index.md from the site whenever its content or styles change
 on:
   push:
     branches: [main, develop]
-    paths: [index.html, styles.css, fonts/**, scripts/build-cv.mjs]
+    paths: [index.html, styles.css, fonts/**, scripts/build-cv.mjs, scripts/build-md.mjs]
   workflow_dispatch:
 
 permissions:
@@ -26,19 +26,20 @@ jobs:
       - run: npm install --no-save playwright@1.56.1
       - run: npx playwright install --with-deps chromium
       - run: node scripts/build-cv.mjs
-      - name: Commit the PDF if it changed
+      - run: node scripts/build-md.mjs
+      - name: Commit the PDF and Markdown if they changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898341+github-actions[bot]@users.noreply.github.com"
-          cp Marco_De_Vecchi_CV.pdf "$RUNNER_TEMP/cv.pdf"
+          cp Marco_De_Vecchi_CV.pdf index.md "$RUNNER_TEMP/"
           # Commit on top of the latest commit of the branch, so a push that landed during the build does not reject ours
           for attempt in 1 2 3; do
             git fetch origin "$GITHUB_REF_NAME"
             git reset --hard "origin/$GITHUB_REF_NAME"
-            cp "$RUNNER_TEMP/cv.pdf" Marco_De_Vecchi_CV.pdf
-            git add Marco_De_Vecchi_CV.pdf
+            cp "$RUNNER_TEMP/Marco_De_Vecchi_CV.pdf" "$RUNNER_TEMP/index.md" .
+            git add Marco_De_Vecchi_CV.pdf index.md
             git diff --cached --quiet && exit 0
-            git commit -m "Rebuild CV PDF from the site"
+            git commit -m "Rebuild CV PDF and Markdown from the site"
             git push origin "HEAD:$GITHUB_REF_NAME" && exit 0
             sleep 5
           done
