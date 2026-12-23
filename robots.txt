@@ -1,0 +1,5 @@
+# Everyone is welcome, AI agents included. Summary for agents: https://www.marcodevecchi.org/llms.txt
+User-agent: *
+Allow: /
+
+Sitemap: https://www.marcodevecchi.org/sitemap.xml
