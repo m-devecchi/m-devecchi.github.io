@@ -72,11 +72,31 @@ I'm passionate about AI. I use AI agents every day and I design how they fit int
 
 Side projects where I try out AI tools on my own work.
 
-### [Realm Doctor](https://github.com/m-devecchi/Realm-doctor) · in progress
+### Realm Doctor · in progress
 
 An AI assistant for Salesforce B2C Commerce operations, inside Claude Code and GitHub Copilot: ask in plain language, get a report on what is broken and how to fix it. Read-only by design.
 
 TypeScript · MCP · Agent skills · Claude Code plugin · GitHub Copilot · SCAPI / OCAPI
+
+### Personal agent team
+
+A team of AI agents for everyday admin (mail, deadlines, home, car): they prepare, I approve.
+
+### Pocket Ledger
+
+Household expenses and a smart shopping list, used straight from Claude through two MCP servers on AWS Lambda.
+
+### Trade Advisor
+
+A local dashboard for an ETF accumulation plan, built on the orders actually executed.
+
+### Colora
+
+A colouring app for kids: type an idea, Claude draws the line art, tap to fill it. Web, iOS and Android.
+
+### Second brain
+
+A personal knowledge base in Markdown that an AI agent maintains, following Karpathy's LLM wiki idea.
 
 ### CV site built with AI agents
 
