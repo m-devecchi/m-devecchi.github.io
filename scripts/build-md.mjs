@@ -50,5 +50,6 @@ const markdown = await page.evaluate(() => {
     .replace(/^(- .*)\n\n(?=- )/gm, '$1\n') + '\n';
 });
 
-await writeFile(path.join(root, 'index.md'), markdown);
+// S3 serves .md without a charset: the byte-order mark tells browsers it is UTF-8
+await writeFile(path.join(root, 'index.md'), '\uFEFF' + markdown);
 await browser.close();
