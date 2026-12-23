@@ -1,0 +1,15 @@
+# Marco De Vecchi
+
+> Senior Tech Architect at Deloitte Digital, based in Treviso, Italy. Designs platform architecture and integrations for international brands (mostly Salesforce B2C Commerce) and brings AI agents and MCP servers into software delivery. 18 years in software.
+
+This is the personal CV website of Marco De Vecchi. It is a single page; the Markdown version below holds its full content.
+
+## CV
+
+- [Full CV in Markdown](https://www.marcodevecchi.org/index.md): experience, AI in delivery, projects, skills, certifications, education, languages and contacts
+- [CV as PDF](https://www.marcodevecchi.org/Marco_De_Vecchi_CV.pdf): one A4 page
+
+## Optional
+
+- [LinkedIn profile](https://www.linkedin.com/in/marcodevecchi/)
+- [Realm Doctor](https://github.com/m-devecchi/Realm-doctor): side project, an AI assistant for Salesforce B2C Commerce operations

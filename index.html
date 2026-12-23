@@ -7,6 +7,8 @@
   <meta name="description" content="Marco De Vecchi, Senior Tech Architect at Deloitte Digital. Designs platform architecture and integrations for international brands and brings AI agents into software delivery. 18 years in software.">
   <meta name="author" content="Marco De Vecchi">
   <link rel="canonical" href="https://www.marcodevecchi.org/">
+  <link rel="alternate" type="text/markdown" href="index.md">
+  <link rel="describedby" type="text/plain" href="llms.txt">
   <script>if (location.hostname === "m-devecchi.github.io") location.replace("https://www.marcodevecchi.org/" + location.hash);</script>
   <meta property="og:title" content="Marco De Vecchi — Senior Tech Architect">
   <meta property="og:description" content="Senior Tech Architect at Deloitte Digital: platform architecture, integration and AI-assisted delivery.">
@@ -72,6 +74,22 @@
         <h1 class="hero-name" id="name"><span class="word"><span>Marco</span></span> <span class="word"><span>De</span></span> <span class="word"><span>Vecchi</span></span></h1>
         <div class="hero-lede">
           <p class="hero-tagline">Senior Tech Architect</p>
+          <div class="md-actions">
+            <button type="button" data-copy="index.md">Copy as Markdown</button>
+            <a href="index.md" target="_blank">View as Markdown</a>
+            <a href="llms.txt" target="_blank">View llms.txt</a>
+            <details class="md-menu">
+              <summary aria-label="More options for AI tools">•••</summary>
+              <div class="md-panel">
+                <button type="button" data-copy-url="https://www.marcodevecchi.org/index.md">Copy Markdown URL</button>
+                <a data-ask="https://chatgpt.com/?q=" href="https://chatgpt.com/" target="_blank" rel="noopener">Open in ChatGPT</a>
+                <a data-ask="https://claude.ai/new?q=" href="https://claude.ai/new" target="_blank" rel="noopener">Open in Claude</a>
+                <a data-ask="https://www.perplexity.ai/search?q=" href="https://www.perplexity.ai/" target="_blank" rel="noopener">Open in Perplexity</a>
+                <button type="button" data-copy-url="https://www.marcodevecchi.org/llms.txt">Copy llms.txt URL</button>
+              </div>
+            </details>
+            <span class="md-status" role="status"></span>
+          </div>
         </div>
         <ul class="print-contacts" aria-hidden="true">
           <li>Treviso, Italy</li>
@@ -346,6 +364,41 @@
   </footer>
   <script>
     document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Markdown and AI tools menu
+    const menu = document.querySelector('.md-menu');
+    const status = document.querySelector('.md-status');
+    const prompt = encodeURIComponent('Read https://www.marcodevecchi.org/index.md (the CV of Marco De Vecchi) so I can ask questions about it.');
+    document.querySelectorAll('[data-ask]').forEach((a) => { a.href = a.dataset.ask + prompt; });
+    let statusTimer;
+    function say(message) {
+      status.textContent = message;
+      clearTimeout(statusTimer);
+      statusTimer = setTimeout(() => { status.textContent = ''; }, 2000);
+    }
+    document.querySelector('.md-actions').addEventListener('click', async (event) => {
+      const item = event.target.closest('button, a');
+      if (!item) return;
+      menu.open = false;
+      const { copy, copyUrl } = item.dataset;
+      if (!copy && !copyUrl) return;
+      try {
+        if (copyUrl) await navigator.clipboard.writeText(copyUrl);
+        else {
+          // The clipboard gets a promise, so Safari still sees the write as part of the click
+          const blob = fetch(copy).then((r) => { if (!r.ok) throw new Error(r.status); return r.text(); })
+            .then((t) => new Blob([t], { type: 'text/plain' }));
+          await navigator.clipboard.write([new ClipboardItem({ 'text/plain': blob })]);
+        }
+        say('Copied');
+      } catch {
+        say('Copy failed');
+      }
+    });
+    addEventListener('click', (event) => { if (!menu.contains(event.target)) menu.open = false; });
+    addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary').focus(); }
+    });
 
     if (document.documentElement.classList.contains('js')) {
       const calm = matchMedia('(prefers-reduced-motion: reduce)');
